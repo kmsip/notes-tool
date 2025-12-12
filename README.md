@@ -19,4 +19,4 @@ Error handling
 The notes tool
 
 Created by:
-Kaisa Marie Sipelgas, Keri Erras, Allan Saariste
+Kaisa Marie Sipelgas, Kerli Erras, Allan Saariste
