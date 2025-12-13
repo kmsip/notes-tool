@@ -36,9 +36,11 @@ public class ConsoleUI {
                     break;
 
                 case "2":
-                    System.out.print("Enter note text: ");
+                    System.out.print("Enter the note: ");
                     String noteText = scanner.nextLine();
                     result = controller.addNote(noteText);
+                    System.out.println();
+                    System.out.println(result);
                     break;
 
                 case "3":
