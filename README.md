@@ -6,17 +6,33 @@
 
 ###  1.1 Short overview
 
-The Notes Tool is an interactive, command-line program that allows the user to look at, add, edit, and delete notes from a specific Collection.
+The Notes Tool is a simple, light-weight, interactive, command-line program that allows the user to view, add, and delete notes from a specific Collection.
+
+The Notes Tool is intended for taking short notes and making simple lists. It is not recommended for use as an editor for long texts.
 
 ### 1.2 Key features
 
+- View existing notes, add new notes, delete existing notes from a text file
+- All existing notes are numbered, for easy access
+- Added notes persist between quitting and restarting the tool
+- Simple functionality, clear User Interface
+- Runs on Windows, MacOS and Linux
+
 ## 2. INSTALLATION GUIDE
 
-### 2.1 Prerequisites
+### Prerequisites
+
+giti vaja. õpetus, kuidas repot kloonida
+
+käivitamiseks vaja ka mingisugust koodieditori?
+
+### **How to run the Notes Tool**
+
+mis fail käivitada tuleb ja millega?
 
 ## 3. HOW TO USE THE NOTES TOOL
 
-### 3.1 Commands
+### Commands
 
 The Notes Tool handles the following commands:
 
@@ -27,19 +43,25 @@ The Notes Tool handles the following commands:
 (When **deleting a note** you can type in the number of the note you want to delete and press Enter to delete it, or type in "0" and press Enter to cancel note deletion.)
 - **4. Exit** to exit the Notes Tool.
 
-**To select each operation, type the number of the operation in the command line and then press enter.**
+**To select each operation, type the number of the operation in the command line and then press Enter.**
 
 **Display usage:**
 - Write **"-h"** or **"--help"** in the command line to display short instructions on how to use the tool.
 
-### 3.2 Examples
+### Examples
 
-lisame hiljem
+lisame hiljem, kui valmis
+
+### Error messages
+
+- siia saame errorite selgitused panna
 
 ## 4. CONTRIBUTORS
 
 **The Notes Tool is created by:**
 
-    Kaisa Marie Sipelgas, Kerli Erras, Allan Saariste
+Kaisa Marie Sipelgas, Kerli Erras, Allan Saariste
 
-    2025
+With help from ChatGPT-5.2
+
+2025
