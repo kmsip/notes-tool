@@ -13,11 +13,10 @@ public class ConsoleUI {
     private static final String EXIT_COMMAND = "4";
 
     private final Scanner scanner;
-    // private final List<Cipher> ciphers;
 
-    public ConsoleUI(Scanner scanner, ) {
+    public ConsoleUI(Scanner scanner, Controller controller) {
         this.scanner = scanner;
-       // this.ciphers = ciphers;
+        this.controller = controller;
     }
 
     public void run() {
@@ -25,13 +24,53 @@ public class ConsoleUI {
 
         while (true) {
             String operation = selectOperation();
-            if (operation == null)
+            if (operation == null) {
                 break;
+            }
 
-            String result = operation.equals("1")
-            
+            String result;
 
-            printResult(result, operation.equals("1"));
+            switch (operation) {
+                case "1":
+                    result = controller.showNotes();
+                    break;
+
+                case "2":
+                    System.out.print("Enter note text: ");
+                    String noteText = scanner.nextLine();
+                    result = controller.addNote(noteText);
+                    break;
+
+                case "3":
+                    // Step 1: show notes first
+                    String notesList = controller.showNotes();
+                    System.out.println("\nEnter the number of the note to remove or 0 to cancel:");
+                    System.out.println(notesList);
+
+                    // Step 2: read input
+                    System.out.print("You have selected: ");
+                    String deleteInput = scanner.nextLine().trim();
+
+                    // Step 3: cancel
+                    if (deleteInput.equals("0")) {
+                        result = "Deleting has been cancelled.";
+                        break;
+                    }
+
+                    // Step 4: parse number (supports 003 etc.)
+                    try {
+                        int noteNumber = Integer.parseInt(deleteInput);
+                        result = controller.deleteNote(noteNumber);
+                    } catch (NumberFormatException e) {
+                        result = "Invalid note number.";
+                    }
+                    break;
+
+                default:
+                    result = "Unknown operation.";
+            }
+
+            printResult(result);
         }
 
         printGoodbye();
@@ -61,10 +100,6 @@ public class ConsoleUI {
             System.out.print("\nYou have selected: ");
             String input = scanner.nextLine().trim();
 
-            if (input.equals("-h") || input.equals("--help") || input.equals("")) {
-                printHelp();
-            }
-
             if (input.equals(EXIT_COMMAND)) {
                 return null;
             }
@@ -74,23 +109,18 @@ public class ConsoleUI {
                 continue;
             }
 
-            // if (input.equals("1") || input.equals("2")) {
-            // return input;
-            // }
+            if (input.equals("1") || input.equals("2") || input.equals("3")) {
+                return input;
+            }
 
             System.out.println("Incorrect operation! Please select 1, 2, 3, or select 4 to exit.");
         }
     }
 
-    private void printHelp() {
+    private void printResult(String result) {
         System.out.println("\n" + SEPARATOR);
-        System.out.println("  HELP");
-        System.out.println(SEPARATOR);
-        System.out.println("Usage: java Notes.java [COLLECTION]\n\n");
-        System.out.println("This tool allows users to manage short single-line notes within a collection.\n\n");
-        System.out.println("Options:\n");
-        System.out.println("-h, --help       Show this help message and exit\n");
-        System.out.println("[COLLECTION]     The name of the collection to manage");
+        System.out.println(result);
         System.out.println(SEPARATOR);
     }
+
 }
