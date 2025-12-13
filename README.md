@@ -1,4 +1,3 @@
-||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 Database Management
 
     Create separate text file for each collection (if it doesn't exist)
@@ -19,34 +18,45 @@ Error handling
     ---- error messages lähevad ConsoleUI.java sisse -Kaisa
 
 KAISA MUUD MÄRKMED:
----- lõin veel ühe faili, nimega ConsoleUI.java, kuhu sisse peaks tulema kõik see, mida kasutaja näeb. Taaskord Kevini näpunäidete alusel, saame tema pealt maha teha :D 
----- Main.java peaks olema võimalikult minimalistlik, sest selle kaudu paneb kasutaja programmi tööle. Sinna peab minema esiteks kõigi ülejäänud failide import (mis meil notes kaustas on ja asja käivitavad) ja seejärel UI käivitus, midagi sellist.
----- Usage.java peaks vist olema hoopis Usage.txt, lihtsalt infoga tekstifail, mis kuvatakse, kui kasutaja sisestab --help või -h või paneb vale Collection nime
----- ilmselt kogu funktsionaalsuse, mis leiab kaustast COLLECTIONS õige .txt faili, lisab, kustutab, muudab märkmeid jne peaks tegema Notes.java sisse
 
-|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
-Siit edasi saame kirjutada oma päris-README faili, koos vajaliku infoga!! Selle võib teha eraldi branchi ja hiljem siia mergida, kui meil kõik muu on kenasti valmis, tegin mingisuguse outline'i hetkel lihtsalt -Kaisa
+    ---- lõin veel ühe faili, nimega ConsoleUI.java, kuhu sisse peaks tulema kõik see, mida kasutaja näeb. Taaskord Kevini näpunäidete alusel, saame tema pealt maha teha :D 
+
+    ---- Main.java peaks olema võimalikult minimalistlik, sest selle kaudu paneb kasutaja programmi tööle. Sinna peab minema esiteks kõigi ülejäänud failide import (mis meil notes kaustas on ja asja käivitavad) ja seejärel UI käivitus, midagi sellist.
+
+    ---- Usage.java peaks vist olema hoopis Usage.txt, lihtsalt infoga tekstifail, mis kuvatakse, kui kasutaja sisestab --help või -h või paneb vale Collection nime
+
+    ---- ilmselt kogu funktsionaalsuse, mis leiab kaustast COLLECTIONS õige .txt faili, lisab, kustutab, muudab märkmeid jne peaks tegema Notes.java sisse
+
 Create a README.md that includes:
 
-    Project overview and key features
-    Installation prerequisites --> kasutaja peab oskama git repot kloonida, selle jaoks vaja õpetust
-    Usage and example commands
-    Contributors --> kõige lõpus olemas
+    1. Project overview and key features
+    2. Installation prerequisites --> kasutaja peab oskama git repot kloonida, selle jaoks vaja õpetust
+    3. Usage and example commands
+    4. Contributors --> kõige lõpus olemas
 -----------------------------------------------------------------------------    
 
 --- THE NOTES TOOL ---
 
 1. ABOUT THE NOTES TOOL
+
     1.1 Short overview
+
     1.2 Key features
+
 2. INSTALLATION GUIDE
+
     2.1 Prerequisites
+
 3. HOW TO USE THE NOTES TOOL
+
     3.1 Commands
+
     3.2 Examples
+
 4. CONTRIBUTORS
 
 
-4. CONTRIBUTORS
-Created by:
-Kaisa Marie Sipelgas, Kerli Erras, Allan Saariste
+CONTRIBUTORS
+    Created by:
+
+    Kaisa Marie Sipelgas, Kerli Erras, Allan Saariste

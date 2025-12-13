@@ -1,5 +1,7 @@
-package notes;
+Usage: java Notes.java [COLLECTION]
 
-public class Usage {
+This tool allows users to manage short single-line notes within a collection.
 
-}
+Options:
+-h, --help       Show this help message and exit
+[COLLECTION]     The name of the collection to manage
