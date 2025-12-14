@@ -1,9 +1,5 @@
 package notes;
 
-import notes.Collection;
-import notes.Controller;
-import notes.Notes;
-
 import java.util.List;
 import java.util.Scanner;
 
@@ -13,6 +9,7 @@ public class ConsoleUI {
     private static final String EXIT_COMMAND = "4";
 
     private final Scanner scanner;
+    private final Controller controller;
 
     public ConsoleUI(Scanner scanner, Controller controller) {
         this.scanner = scanner;
@@ -21,6 +18,7 @@ public class ConsoleUI {
 
     public void run() {
         printWelcome();
+        selectCollection();
 
         while (true) {
             String operation = selectOperation();
@@ -78,6 +76,40 @@ public class ConsoleUI {
         printGoodbye();
     }
 
+    private void selectCollection() {
+        while (true) {
+            List<String> collections = controller.listCollections();
+
+            System.out.println("\nAvailable collections:");
+            if (collections.isEmpty()) {
+                System.out.println("(none)");
+            } else {
+                for (int i = 0; i < collections.size(); i++) {
+                    System.out.printf("%03d - %s%n", i + 1, collections.get(i));
+                }
+            }
+
+            System.out.println("\nSelect a number or type a new collection name:");
+            System.out.print("> ");
+            String input = scanner.nextLine().trim();
+
+            try {
+                int index = Integer.parseInt(input);
+                if (controller.loadCollectionByIndex(index)) {
+                    break;
+                }
+                System.out.println("Invalid selection.");
+            } catch (NumberFormatException e) {
+                if (!input.isEmpty()) {
+                    controller.loadCollectionByName(input);
+                    break;
+                }
+            }
+        }
+
+        System.out.println("Using collection: " + controller.getCurrentCollectionName());
+    }
+
     private void printWelcome() {
         System.out.println("\n" + SEPARATOR);
         System.out.println("  NOTES TOOL");
@@ -92,6 +124,7 @@ public class ConsoleUI {
     }
 
     private String selectOperation() {
+        System.out.println("\nCollection: " + controller.getCurrentCollectionName());
         System.out.println("\nSelect operation:");
         System.out.println("  1. Show notes");
         System.out.println("  2. Add a note");
@@ -99,23 +132,15 @@ public class ConsoleUI {
         System.out.println("  4. Exit");
 
         while (true) {
-            System.out.print("\nYou have selected: ");
-            String input = scanner.nextLine().trim();
+            System.out.print("You have selected: ");
+            String input = scanner.nextLine();
 
-            if (input.equals(EXIT_COMMAND)) {
+            if (input.equals(EXIT_COMMAND))
                 return null;
-            }
-
-            if (input.equals("3")) {
-                // return input;
-                continue;
-            }
-
-            if (input.equals("1") || input.equals("2") || input.equals("3")) {
+            if (input.matches("[1-3]"))
                 return input;
-            }
 
-            System.out.println("Incorrect operation! Please select 1, 2, 3, or select 4 to exit.");
+            System.out.println("Invalid option.");
         }
     }
 

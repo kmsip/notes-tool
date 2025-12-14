@@ -152,7 +152,7 @@ Compilation turns .java files into runnable .class files.
 
 Compile the files:
    
-    javac *.java
+    javac notes/*.java
 
 If nothing prints → **success**, move on to the next step
 
@@ -162,7 +162,7 @@ Errors mean there’s a problem in the code or missing files.
 
 Run the compiled class without .java:
 
-    java Main
+    java notes.Main
 
 **The program should now run!**
 
