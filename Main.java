@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        // Show usage on: no args, too many args, or help flag
+
         if (args.length != 1 || args[0].equals("-h") || args[0].equals("--help")) {
             printUsage();
             return;
@@ -17,7 +17,6 @@ public class Main {
 
         String collectionName = args[0];
 
-        // Normal program flow
         Collection collection = new Collection(collectionName);
         notes.Notes notes = new notes.Notes(collection);
         Controller controller = new Controller(notes);
