@@ -6,15 +6,16 @@
 
 ###  Short overview
 
-The Notes Tool is a simple, light-weight, interactive, command-line program that allows the user to view, add, and delete notes from a specific Collection.
+The Notes Tool is a simple, light-weight, interactive, command-line program that allows the user to view, add and select Collections (text files), and then view, add or delete notes from a selected Collection.
 
 The Notes Tool is intended for taking short notes and making simple lists. It is not recommended for use as an editor for long texts.
 
 ### Key features
 
-- View existing notes, add new notes, delete existing notes from a text file
-- All existing notes are numbered, for easy access
-- Added notes persist between quitting and restarting the tool
+- Add a new collection (text file), or select from a list of existing collections on startup
+- View existing notes, add new notes, delete existing notes from a collection
+- All existing collections and notes are numbered, for easy access and clarity
+- Added collections and notes persist between quitting and restarting the tool
 - Simple functionality, clear User Interface
 - Runs on Windows, MacOS and Linux
 
@@ -172,6 +173,9 @@ Run the compiled class without .java:
 
 The Notes Tool handles the following commands:
 
+**On startup:**
+- **Select a number or type a new collection name** - you can select from existing collection by typing in a collection number, or add a new collection by typing in the name of the new collection you wish to add.
+
 **Operations:**
 - **1. Show notes** to show existing notes in the selected collection;
 - **2. Add a note** to add a new note to the selected collection;
@@ -184,13 +188,8 @@ The Notes Tool handles the following commands:
 **Display usage:**
 - Write **"-h"** or **"--help"** in the command line to display short instructions on how to use the tool.
 
-### Examples
-
-lisame hiljem, kui valmis
-
-### Error messages
-
-- siia saame errorite selgitused panna
+**Exiting the tool:**
+- Write **"exit"** or **"4"** in the command line at any time to exit the Notes Tool.
 
 ## 4. CONTRIBUTORS
 
