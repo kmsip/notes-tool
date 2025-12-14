@@ -2,11 +2,13 @@ package notes;
 
 import java.util.List;
 import java.util.Scanner;
+import java.util.Set;
 
 public class ConsoleUI {
 
     private static final String SEPARATOR = "────────────────────────────────────────";
-    private static final String EXIT_COMMAND = "4";
+    private static final Set<String> EXIT_COMMANDS = Set.of("4", "exit");
+    private static final Set<String> RESERVED_NAMES = Set.of("-h", "--help", "exit");
 
     private final Scanner scanner;
     private final Controller controller;
@@ -23,7 +25,7 @@ public class ConsoleUI {
         while (true) {
             String operation = selectOperation();
             if (operation == null) {
-                break;
+                break; // Exit program
             }
 
             String result;
@@ -93,18 +95,32 @@ public class ConsoleUI {
             System.out.print("> ");
             String input = scanner.nextLine().trim();
 
-            try {
-                int index = Integer.parseInt(input);
-                if (controller.loadCollectionByIndex(index)) {
-                    break;
-                }
-                System.out.println("Invalid selection.");
-            } catch (NumberFormatException e) {
-                if (!input.isEmpty()) {
-                    controller.loadCollectionByName(input);
-                    break;
-                }
+            // Exit immediately
+            if (EXIT_COMMANDS.contains(input.toLowerCase())) {
+                System.out.println("Exiting program.");
+                System.exit(0);
             }
+
+            // Check if input is a number for existing collections
+            try {
+                int choice = Integer.parseInt(input);
+                if (controller.loadCollectionByIndex(choice)) {
+                    break;
+                } else {
+                    System.out.println("Invalid collection number.");
+                    continue;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+
+            // Input is not a number → treat as new collection name
+            if (RESERVED_NAMES.contains(input) || input.isEmpty()) {
+                System.out.println("Invalid collection name. Cannot use '-h', '--help', 'exit', or empty names.");
+                continue;
+            }
+
+            controller.loadCollectionByName(input);
+            break;
         }
 
         System.out.println("Using collection: " + controller.getCurrentCollectionName());
@@ -133,15 +149,33 @@ public class ConsoleUI {
 
         while (true) {
             System.out.print("You have selected: ");
-            String input = scanner.nextLine();
+            String input = scanner.nextLine().trim();
 
-            if (input.equals(EXIT_COMMAND))
+            if (EXIT_COMMANDS.contains(input.toLowerCase())) {
                 return null;
+            }
+            if (input.equals("-h") || input.equals("--help")) {
+                printHelp();
+                continue;
+            }
             if (input.matches("[1-3]"))
                 return input;
 
             System.out.println("Invalid option.");
         }
+    }
+
+    private void printHelp() {
+        System.out.println("Notes Tool Help");
+        System.out.println();
+        System.out.println("This tool allows users to manage short single-line notes.");
+        System.out.println("Collections are selected interactively at startup.");
+        System.out.println();
+        System.out.println("Usage:");
+        System.out.println("  java notes.Main");
+        System.out.println("  java notes.Main -h | --help");
+        System.out.println("  Type 'exit' anytime to quit the program.");
+        System.out.println();
     }
 
     private void printResult(String result) {

@@ -3,10 +3,13 @@ package notes;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class Controller {
 
     private Collection currentCollection;
+
+    private static final Set<String> RESERVED_NAMES = Set.of("-h", "--help", "exit");
 
     public Controller() {
         ensureCollectionsFolder();
@@ -43,8 +46,15 @@ public class Controller {
         return true;
     }
 
-    public void loadCollectionByName(String name) {
+    public boolean loadCollectionByName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            return false;
+        }
+        if (RESERVED_NAMES.contains(name)) {
+            return false;
+        }
         currentCollection = new Collection(name);
+        return true;
     }
 
     public String getCurrentCollectionName() {
