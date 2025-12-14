@@ -20,7 +20,7 @@ The Notes Tool is intended for taking short notes and making simple lists. It is
 
 ## 2. INSTALLATION GUIDE
 
-### Step one. Install Git
+### Step 1. Install Git
 
 Git is the tool that lets you download code from Gitea.
 
@@ -57,7 +57,7 @@ Open Terminal and type:
 
 If Git isn’t installed, macOS will prompt you to install it automatically. Click Install.
 
-#### **Git Installation guide for Linux (Ubuntu / Debian)**
+#### **Git Installation guide for Linux (Ubuntu / Debian):**
     sudo apt update
     sudo apt install git
 
@@ -75,6 +75,7 @@ For that, you need the Java Development Kit (JDK).
 1. Go to https://adoptium.net
 
 2. Download:
+
 - JDK
 - LTS version (safe choice)
 
@@ -85,6 +86,7 @@ For that, you need the Java Development Kit (JDK).
 #### Verify Java Installation
 
 Open Terminal / Command Prompt:
+ 
     java --version
     javac --version
 
@@ -107,9 +109,11 @@ Navigate to a folder where you want the project.
 Example (if you want the folder to go to Desktop):
 
 Windows:
+   
     cd Desktop
 
 macOS / Linux:
+  
     cd ~/Desktop
 
 #### Step 5. Clone the Git Repository
@@ -119,12 +123,14 @@ You need this repository’s URL, which is:
 https://gitea.kood.tech/kaisamariesipelgas/notes
 
 Clone it in the terminal:
+   
     git clone https://gitea.kood.tech/kaisamariesipelgas/notes
 
 
 Git will download the code into a new folder.
 
 Go into the project folder:
+   
     cd repository-name
 
 #### Step 6. Look at the Files
@@ -145,6 +151,7 @@ You should see something like:
 Compilation turns .java files into runnable .class files.
 
 Compile the files:
+   
     javac *.java
 
 If nothing prints → **success**, move on to the next step
